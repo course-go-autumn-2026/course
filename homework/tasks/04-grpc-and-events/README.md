@@ -216,6 +216,8 @@ HTTP-транспорт остаётся и продолжает работат�
 
 - Публикация происходит при успешном завершении поездки.
 - Формат — JSON, ключ — `trip_id`.
+- Заголовки сообщения: `event_type` (`trip.completed`), `event_id` и
+  `content-type: application/json`. `event_id` в заголовке тот же, что в теле.
 - `event_id` — UUID, генерируется один раз на событие.
 - Ошибка публикации логируется уровнем `Error` и учитывается в
   `tripgo.events.published{result="error"}`, но **не** приводит к откату уже
@@ -241,7 +243,8 @@ HTTP-транспорт остаётся и продолжает работат�
 
 ### 5.5. DLQ
 
-- Топик `trip.commands.v1.dlq`.
+- Топик `trip.commands.v1.dlq`. Он уже создан окружением вместе с остальными,
+  заводить его из кода не надо — сервис в него только пишет.
 - Сообщение уезжает как есть, плюс заголовки: `dlq.reason`, `dlq.error`,
   `dlq.original_topic`, `dlq.original_partition`, `dlq.original_offset`,
   `dlq.occurred_at`.
